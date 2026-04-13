@@ -1,0 +1,278 @@
+:root{
+    /* colors */
+    --primary: #18273d;
+    --white: #ffffff;
+    --bg-light: #f9f9f9;
+    --bg-page: #f5f5f5;
+
+        /* spacing */
+    --margin: 80px;
+    --gap: 30px;
+    --gap-sm: 15px;
+    --pad: 20px;
+    --pad-lg: 60px;
+
+        /* border radius */
+    --radius: 5px;
+    --radius-lg: 10px;
+}
+html{
+    scroll-behavior: smooth; /*pour le scroll fluide*/
+}
+body{ /*plus facile à modifier la taille*/
+    margin: 0;
+    padding: 0;
+    height: 350vh;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-page);
+}
+p{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: black;
+}
+nav{ /*début de la barre de nav*/
+    display: flex;
+    background-color: #18273d;
+    width: 100%;
+    height: 70px;
+    justify-content: space-between;
+    position: fixed;
+    z-index: 99;
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+    align-items: center;
+}
+.logo{
+    padding: 6px 30px;
+    width: 40%;
+}
+.nav-bar{  
+    list-style: none;
+    margin-left: -36em;
+}
+.nav-bar a{ /*enelever la couleur du lien*/
+    text-decoration: none;
+    color: white;
+    font-size: medium;
+}
+.liens{ /*text du nav fait a la main*/
+    display: inline-block;
+    padding: 10px 20px;
+}
+.navigation ul li a span{
+    position: relative;
+    padding-bottom: .7rem; /*laisse de l'espace en dessous des liens*/
+}
+.navigation ul li a span:after{ /*mise en place de cette d'animation*/
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background-color: rgba(198, 152, 1, 0.71);
+    left: 0;
+    bottom: 0;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease-in-out;
+}
+.navigation ul li a:hover span:after{ /*la d'animation au survol*/
+    transform: scaleX(1);
+    transform-origin: left;
+}
+main{ /*début du "main" avec l'image*/
+    display: flex;
+    background-image: url(./Images/main.webp);
+    height: 35%;
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 87%;
+    align-items: center;
+    justify-content: center;
+    flex-flow: column wrap;
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+}
+main h1, h2{
+    font-size: xx-large;
+    margin: 0px;
+}
+main h2{
+    margin: 0px;
+    font-weight: 400;
+}
+.bouton{ /*le bouton*/
+    background-color: white;
+    border-radius: 7px;
+    border: 1.8px solid rgb(48, 48, 48);
+    padding: 5px 9px;
+    box-shadow: 2px 2px rgb(163, 163, 163);
+    margin-top: 10px;
+    transition: transform 2s ease;
+}
+.bouton:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+section h2{ /*début première section*/
+    text-align: center;
+    font-size: 40px;
+    margin: 30px 0px 20px;
+}
+.Présentation div{
+    display: flex;
+    text-align: left;
+    font-size: medium;
+    justify-content: space-around;
+}
+.Présentation p{
+    width: 40%;
+    height: 50%;
+    margin: 2em 0 2em 0;
+}
+.monsieur{
+    width: 400px; 
+    height: 300px;
+    border-radius: var(--radius-lg); 
+    flex-shrink: 0; 
+}
+/*Section nos spécialité*/
+.Spécialité{
+    display: flex;
+    text-align: left;
+    justify-content: space-between;
+    margin: 0px 80px;
+    gap: var(--gap);
+    justify-content: space-between;
+}
+.assietes{ /*les blocs*/
+    box-shadow: 2px 2px 10px #18273d;
+    border-radius: 5px;
+    height: 30em;
+    width: 22em;
+    transition: transform 2s ease;
+}
+.assietes:hover{
+    transform: translateY(-13px);
+}
+.plat{ /*les images*/
+    width: 100%; 
+    height: 200px; 
+    border-radius: 5px 5px 0px 0px; 
+}
+.commande{ /*les boutons*/
+    background-color: #18273d;
+    color: white;
+    height: 30px;
+    width: 9em;
+    border: 1.5px solid rgba(0, 0, 0, 0.626);
+    border-radius: 10px;
+    box-shadow: 2px 2px  rgba(78, 78, 78, 0.411);
+    margin: 5px 0px 5px 10px;
+    transition: transform 2s ease;
+}
+.commande:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+.assietes h3{
+    width: 180px; 
+    height: 30px; 
+    margin-left: 10px;
+}
+.assietes p{
+    width: 20em;
+    margin-left: 10px;
+}
+.assietes h4{
+    margin: 0px 0px 5px 20px;
+}
+article h2{ /*début article / témoignage */
+    text-align: center;
+    font-size: 40px;
+    margin: 40px 0px 20px;
+    color: #18273d;
+    padding-top: 40px;
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+}
+.témoignage{
+    display: flex;
+    text-align: center;
+    justify-content: space-evenly;
+    margin: 0px 50px;
+    padding-bottom: 30px;
+}
+.personnes{
+    width: 22em;
+}
+.personnes h3{
+    font-size: x-large;
+}
+.personnes p{
+    text-align: left;
+    margin-left: 15px;
+}
+footer{
+    display: flex;
+    color: white;
+    background-color: #18273d;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+}
+footer p{
+    color: white;
+}
+.Restaurant{
+    display: flex;
+    flex-flow: row wrap;
+    margin-right: 15px;
+}
+.réseau{
+    display: flex;
+    align-items: center;
+}
+.réseau img{
+    margin: 20px;
+}
+svg{
+    margin: 20px;
+    fill: red;
+    transition: fill 1s ease-in-out, transform 6s ease-in-out;
+}
+svg:hover{
+    fill: blue;
+    transform: rotateZ(966367641600deg);
+}
+.mentionlégale{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-evenly;
+    width: 200px;
+    margin: 5px;
+}
+.mentionlégale span a{
+    text-decoration: none;
+    color: white;
+}
+.Restaurant .logo{
+    width: 100px;
+}
+.Restaurant div{
+    display: flex;
+    flex-flow: column wrap;
+}
+#Propos, #Menu, #Témoignages{ /*pour le scroll margin top*/
+    scroll-margin-top: 70px; /*pour que le scroll s'arrete avant la barre de nav*/
+}
+/*.tableau{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+th, td{
+    padding: 10px;
+}*/
